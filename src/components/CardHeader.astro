@@ -1,0 +1,11 @@
+---
+/** Wie shadcn "CardHeader" + "CardTitle". Eine eigene Schriftgröße (titleClass) ersetzt text-2xl und leading-none (wie tailwind-merge). */
+interface Props { title: string; description?: string; titleClass?: string }
+const { title, description, titleClass = '' } = Astro.props;
+const size = /(^|\s)text-(xs|sm|base|lg|\d?xl)/.test(titleClass) ? '' : 'text-2xl leading-none';
+---
+<div class="flex flex-col space-y-1.5 p-6">
+  <slot name="icon" />
+  <h3 class:list={['font-semibold tracking-tight', size, titleClass]}>{title}</h3>
+  {description && <p class="text-sm text-muted-foreground">{description}</p>}
+</div>

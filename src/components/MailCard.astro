@@ -1,0 +1,14 @@
+---
+import { Mail } from '@lucide/astro';
+import Card from './Card.astro';
+import CardContent from './CardContent.astro';
+interface Props { email: string; class?: string }
+const { email, class: cls = '' } = Astro.props;
+---
+<Card class={`hover:shadow-[var(--shadow-sport)] transition-all duration-300 ${cls}`}>
+  <CardContent class="p-6 text-center">
+    <Mail class="w-12 h-12 text-secondary mx-auto mb-4" />
+    <h3 class="font-semibold text-lg mb-2">E-Mail</h3>
+    <p class="text-foreground/80">E-Mail: <a href={`mailto:${email}`} class="underline hover:text-primary">{email}</a></p>
+  </CardContent>
+</Card>

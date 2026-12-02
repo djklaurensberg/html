@@ -1,0 +1,12 @@
+---
+import { FileText } from '@lucide/astro';
+import { url } from '../lib/site';
+interface Props { file: string; class?: string }
+const { file, class: cls = '' } = Astro.props;
+---
+<div class:list={['p-4 bg-muted rounded-lg', cls]}>
+  <a href={url(`/downloads/${file}`)} download={file} class="text-primary underline font-semibold flex items-center gap-2" target="_blank" rel="noreferrer">
+    <FileText class="w-5 h-5" />
+    Anmeldung als PDF herunterladen
+  </a>
+</div>

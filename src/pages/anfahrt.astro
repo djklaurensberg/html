@@ -1,0 +1,24 @@
+---
+import { MapPin } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import CardHeader from '../components/CardHeader.astro';
+import CardContent from '../components/CardContent.astro';
+---
+<Layout title="Anfahrt" description="Anfahrt zur Sporthalle der DJK Laurensberg: Vetschauer Str. 2, 52072 Aachen.">
+  <main class="container mx-auto px-4 py-12">
+    <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Anfahrt</h1>
+    <p class="text-xl text-muted-foreground mb-12 max-w-2xl">So finden Sie zu unserer Sporthalle</p>
+    <div class="max-w-md">
+      <Card class="hover:shadow-[var(--shadow-sport)] transition-all duration-300">
+        <CardHeader title="Unsere Sporthalle">
+          <MapPin slot="icon" class="w-12 h-12 text-primary mb-2" />
+        </CardHeader>
+        <CardContent>
+          <p class="text-foreground/80 mb-2"><strong>Adresse:</strong></p>
+          <p class="text-foreground/80">Vetschauer Str. 2<br />52072 Aachen</p>
+        </CardContent>
+      </Card>
+    </div>
+  </main>
+</Layout>

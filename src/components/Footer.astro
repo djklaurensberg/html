@@ -1,0 +1,14 @@
+---
+import { url } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-foreground/5 py-8 px-4 mt-16">
+  <div class="container mx-auto text-center text-foreground/60">
+    <p>© {year} DJK Laurensberg 1954 e.V. Alle Rechte vorbehalten.</p>
+    <p class="mt-2 text-sm">
+      <a href={url('/impressum')} class="hover:text-primary">Impressum</a>
+      <span aria-hidden="true"> · </span>
+      <a href={url('/datenschutz')} class="hover:text-primary">Datenschutz</a>
+    </p>
+  </div>
+</footer>

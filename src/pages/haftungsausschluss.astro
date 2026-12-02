@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+const abschnitte = [
+  ['Haftung für Inhalte', 'Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Eine Haftung für Schäden, die durch die Nutzung der bereitgestellten Inhalte entstehen, ist ausgeschlossen, soweit kein vorsätzliches oder grob fahrlässiges Verschulden vorliegt.'],
+  ['Haftung für Downloads', 'Für zum Download bereitgestellte Inhalte übernehmen wir keine Gewähr für Richtigkeit, Vollständigkeit oder Aktualität, soweit diese von Dritten stammen. Für Inhalte eigener Dateien gelten die allgemeinen Haftungsregelungen für eigene Inhalte.'],
+  ['Haftung für Links', 'Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.'],
+  ['Urheberrecht', 'Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Inhalte Dritter werden als solche gekennzeichnet.'],
+];
+---
+<Layout title="Haftungsausschluss" description="Haftungsausschluss der DJK Laurensberg 1954 e.V.">
+  <div class="container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-foreground mb-8">Haftungsausschluss</h1>
+    <div class="max-w-none">
+      {abschnitte.map(([titel, text]) => (
+        <>
+          <h2 class="text-2xl font-semibold mb-4">{titel}</h2>
+          <p class="text-foreground/80 mb-6 leading-relaxed">{text}</p>
+        </>
+      ))}
+    </div>
+  </div>
+</Layout>

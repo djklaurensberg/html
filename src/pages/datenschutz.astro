@@ -1,0 +1,73 @@
+---
+/**
+ * Datenschutzerklärung – ENTWURF, vor Veröffentlichung vom Vorstand prüfen lassen.
+ * Stand der Technik: statische Seite auf GitHub Pages, keine Cookies, kein Tracking,
+ * keine externen Schriften/Karten/Videos, Kontakt nur per E-Mail.
+ */
+import Layout from '../layouts/Layout.astro';
+import { MAIL } from '../lib/site';
+const h2 = 'text-2xl font-semibold mb-4';
+const p = 'text-foreground/80 mb-6 leading-relaxed';
+const mail = `mailto:${MAIL.verein}`;
+---
+<Layout title="Datenschutz" description="Datenschutzerklärung der DJK Laurensberg 1954 e.V.">
+  <div class="container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-foreground mb-8">Datenschutzerklärung</h1>
+    <div class="max-w-3xl">
+      <h2 class={h2}>Verantwortlicher</h2>
+      <p class={p}>
+        DJK Laurensberg 1954 e.V., Von-Plettenberg-Straße 7, 52146 Würselen, vertreten durch den Vorstand
+        (siehe Impressum). E-Mail: <a href={mail} class="underline hover:text-primary">{MAIL.verein}</a>
+      </p>
+
+      <h2 class={h2}>Hosting und Server-Logdateien</h2>
+      <p class={p}>
+        Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street,
+        San Francisco, CA 94107, USA). Beim Aufruf der Seiten verarbeitet GitHub technisch notwendige Daten,
+        insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite sowie Browser- und
+        Betriebssysteminformationen. Dies dient der sicheren und stabilen Auslieferung der Website
+        (Art. 6 Abs. 1 lit. f DSGVO). Eine Übermittlung in die USA erfolgt auf Grundlage des
+        EU-US Data Privacy Framework, dem GitHub beigetreten ist. Weitere Informationen finden Sie in der
+        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">Datenschutzerklärung von GitHub</a>.
+        Wir selbst haben keinen Zugriff auf diese Logdaten.
+      </p>
+
+      <h2 class={h2}>Cookies und Analyse</h2>
+      <p class={p}>
+        Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und bindet keine
+        externen Inhalte wie Schriftarten, Karten oder Videos ein.
+      </p>
+
+      <h2 class={h2}>Kontakt per E-Mail</h2>
+      <p class={p}>
+        Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, E-Mail-Adresse,
+        Inhalt der Nachricht) ausschließlich zur Bearbeitung Ihrer Anfrage, etwa zu Probetraining oder
+        Mitgliedschaft (Art. 6 Abs. 1 lit. b und f DSGVO). Die Daten werden gelöscht, sobald sie dafür nicht
+        mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.
+      </p>
+
+      <h2 class={h2}>Anmeldeformulare</h2>
+      <p class={p}>
+        Die Anmeldeformulare werden als PDF zum Herunterladen angeboten; auf dieser Website werden dabei keine
+        Daten erfasst. Die Angaben in einem ausgefüllten Formular verarbeiten wir zur Durchführung der
+        Mitgliedschaft (Art. 6 Abs. 1 lit. b DSGVO).
+      </p>
+
+      <h2 class={h2}>Externe Links</h2>
+      <p class={p}>
+        Unsere Seiten enthalten Links zu externen Angeboten, z. B. myTischtennis. Erst wenn Sie einem Link
+        folgen, werden Daten an den jeweiligen Anbieter übertragen; dafür gilt dessen Datenschutzerklärung.
+      </p>
+
+      <h2 class={h2}>Ihre Rechte</h2>
+      <p class={p}>
+        Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17),
+        Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen
+        Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Wenden Sie sich dazu an
+        <a href={mail} class="underline hover:text-primary">{MAIL.verein}</a>. Außerdem können Sie sich bei
+        einer Datenschutz-Aufsichtsbehörde beschweren, für uns zuständig ist die Landesbeauftragte für
+        Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW).
+      </p>
+    </div>
+  </div>
+</Layout>

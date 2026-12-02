@@ -1,0 +1,42 @@
+---
+import { Scale } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import CardHeader from '../components/CardHeader.astro';
+import CardContent from '../components/CardContent.astro';
+import { MAIL } from '../lib/site';
+const h3 = 'font-semibold text-lg mb-2 text-foreground';
+---
+<Layout title="Impressum" description="Impressum der DJK Laurensberg 1954 e.V.">
+  <main class="container mx-auto px-4 py-12">
+    <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Impressum</h1>
+    <p class="text-xl text-muted-foreground mb-12 max-w-2xl">Angaben gemäß § 5 DDG</p>
+    <div class="space-y-6 max-w-3xl">
+      <Card class="hover:shadow-[var(--shadow-sport)] transition-all duration-300">
+        <CardHeader title="Vereinsinformationen">
+          <Scale slot="icon" class="w-12 h-12 text-primary mb-2" />
+        </CardHeader>
+        <CardContent class="space-y-6 text-foreground/80">
+          <div>
+            <h3 class={h3}>Angaben gemäß § 5 DDG</h3>
+            <p>DJK Laurensberg 1954 e.V.<br />Von-Plettenberg-Straße 7<br />52146 Würselen</p>
+          </div>
+          <div>
+            <h3 class={h3}>Vertreten durch den Vorstand gemäß § 26 BGB</h3>
+            <p>Holger Lausberg (1. Vorsitzender)<br />Adelheid Römisch (2. Vorsitzende)</p>
+          </div>
+          <div>
+            <h3 class={h3}>Kontakt</h3>
+            <div class="text-foreground">
+              <p>E-Mail: <a href={`mailto:${MAIL.verein}`} class="underline hover:text-primary">{MAIL.verein}</a></p>
+            </div>
+          </div>
+          <div>
+            <h3 class={h3}>Registereintrag</h3>
+            <p>Eingetragen im Vereinsregister<br />Registergericht: Amtsgericht Aachen<br />Registernummer: VR 1877</p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  </main>
+</Layout>

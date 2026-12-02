@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import hero from '../assets/hero-tischtennis.jpg';
+import { SITE, url, currentPath } from '../lib/site';
+
+interface Props {
+  /** Seitentitel; ohne Angabe der Vereinstitel. */
+  title?: string;
+  description?: string;
+  /** Ohne Navigation und Footer (404-Seite). */
+  bare?: boolean;
+  noindex?: boolean;
+}
+const { title, description = SITE.description, bare = false, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} – ${SITE.name}` : SITE.title;
+const canonical = new URL(url(currentPath(Astro.url.pathname)), Astro.site);
+const og = await getImage({ src: hero, format: 'jpg', width: 1200, height: 630, fit: 'cover' });
+const ogUrl = new URL(og.src, Astro.site);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.ico`} />
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sitemap-index.xml`} />
+
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogUrl} />
+  </head>
+  <body>
+    {bare ? <slot /> : (
+      <div class="min-h-screen bg-background">
+        <Nav />
+        <slot />
+        <Footer />
+      </div>
+    )}
+  </body>
+</html>

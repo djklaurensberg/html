@@ -1,0 +1,104 @@
+---
+/**
+ * Navigation 1:1 wie bisher: Logo, „Allgemein“, Dropdown „Abteilung“, weitere Links;
+ * mobil ein ausklappbares Menü. Nur das Auf-/Zuklappen braucht etwas JavaScript.
+ */
+import { Image } from 'astro:assets';
+import { ChevronDown, Menu, X } from '@lucide/astro';
+import logo from '../assets/djk.png';
+import { NAV_MAIN, NAV_ABTEILUNGEN, url, currentPath } from '../lib/site';
+
+const here = currentPath(Astro.url.pathname);
+const [allgemein, ...rest] = NAV_MAIN;
+const deskLink = 'text-foreground/80 hover:text-primary font-medium transition-colors duration-300 relative group';
+const mobLink = 'block text-foreground/80 hover:text-primary font-medium transition-colors duration-300 py-2';
+const active = (p: string) => (here === p ? 'text-primary' : '');
+---
+<nav class="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 shadow-sm">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+      <a href={url('/')} class="font-bold text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-2">
+        <Image src={logo} alt="DJK Logo" class="h-10 w-auto" height={80} loading="eager" />
+        Laurensberg 1954 e.V.
+      </a>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <a href={url(allgemein.path)} class:list={[deskLink, active(allgemein.path)]} aria-current={here === allgemein.path ? 'page' : undefined}>
+          {allgemein.name}
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        <div class="relative z-10 flex max-w-max flex-1 items-center justify-center" data-dropdown>
+          <button type="button" class="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none data-[open]:bg-accent/50 text-foreground/80 hover:text-primary bg-transparent" aria-expanded="false" aria-haspopup="true" data-dropdown-trigger>
+            Abteilung <ChevronDown class="relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[open]:rotate-180" aria-hidden="true" />
+          </button>
+          <div class="absolute left-0 top-full hidden pt-1.5 data-[open]:block" data-dropdown-panel>
+            <ul class="grid w-[200px] gap-2 p-4 rounded-md border bg-popover text-popover-foreground shadow-lg animate-in fade-in zoom-in-90">
+              {NAV_ABTEILUNGEN.map((o) => (
+                <li>
+                  <a href={url(o.path)} class:list={['block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground', active(o.path)]}>
+                    <div class="text-sm font-medium leading-none">{o.name}</div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {rest.map((o) => (
+          <a href={url(o.path)} class:list={[deskLink, active(o.path)]} aria-current={here === o.path ? 'page' : undefined}>
+            {o.name}
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+          </a>
+        ))}
+      </div>
+
+      <button type="button" class="md:hidden text-foreground hover:text-primary transition-colors" aria-label="Menü umschalten" aria-expanded="false" aria-controls="mobile-menu" data-mobile-toggle>
+        <Menu size={24} data-icon-open />
+        <X size={24} class="hidden" data-icon-close />
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden py-4 space-y-4 animate-in slide-in-from-top" data-mobile-menu>
+      <a href={url(allgemein.path)} class:list={[mobLink, active(allgemein.path)]}>{allgemein.name}</a>
+      <div class="space-y-2">
+        <div class="text-foreground/80 font-medium py-2 flex items-center gap-2">Abteilung <ChevronDown size={16} /></div>
+        <div class="pl-4 space-y-2">
+          {NAV_ABTEILUNGEN.map((o) => <a href={url(o.path)} class:list={[mobLink, active(o.path)]}>{o.name}</a>)}
+        </div>
+      </div>
+      {rest.map((o) => <a href={url(o.path)} class:list={[mobLink, active(o.path)]}>{o.name}</a>)}
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Dropdown „Abteilung“: öffnet bei Hover (Maus) und per Klick/Tastatur, schließt bei Klick außerhalb oder Escape.
+  const dd = document.querySelector<HTMLElement>('[data-dropdown]');
+  const trigger = dd?.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+  const panel = dd?.querySelector<HTMLElement>('[data-dropdown-panel]');
+  if (dd && trigger && panel) {
+    let timer: number | undefined;
+    const set = (open: boolean) => {
+      window.clearTimeout(timer);
+      trigger.toggleAttribute('data-open', open);
+      panel.toggleAttribute('data-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+    trigger.addEventListener('click', () => set(!panel.hasAttribute('data-open')));
+    dd.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
+    dd.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') timer = window.setTimeout(() => set(false), 150); });
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); trigger.focus(); } });
+  }
+
+  // Mobiles Menü
+  const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  toggle?.addEventListener('click', () => {
+    const open = menu!.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+  });
+</script>

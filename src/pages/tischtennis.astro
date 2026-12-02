@@ -1,0 +1,67 @@
+---
+import { Trophy, Calendar, Users, ExternalLink } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Card from '../components/Card.astro';
+import CardHeader from '../components/CardHeader.astro';
+import CardContent from '../components/CardContent.astro';
+import MailCard from '../components/MailCard.astro';
+import DownloadLink from '../components/DownloadLink.astro';
+import bild from '../assets/verein-tischtennis.png';
+import { MAIL, MYTT_MANNSCHAFTEN } from '../lib/site';
+
+const zeiten = [
+  { tag: 'Montag:', slots: ['17:30 - 19:00 Uhr Systemtraining Jugend', '19:15 - ca. 22:00 Uhr freies Training'] },
+  { tag: 'Mittwoch:', slots: ['19:45 - 22:00 Uhr freies Training'] },
+  { tag: 'Freitag:', slots: ['18:00 - 19:30 Uhr Systemtraining Jugend', '19:45 - 21:15 Uhr Systemtraining Erwachsene'] },
+];
+const card = 'hover:shadow-[var(--shadow-sport)] transition-all duration-300';
+---
+<Layout title="Tischtennis" description="Tischtennis bei der DJK Laurensberg: 4 Mannschaften, Trainingszeiten, Nachwuchstraining und Anmeldung.">
+  <PageHero image={bild} title="Tischtennis" subtitle="Unsere Tischtennisabteilung bietet Training und Wettkampf für alle Altersklassen." />
+
+  <main class="container mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <Card class={card}>
+        <CardHeader title="Mannschaften" description="4 Mannschaften im Spielbetrieb">
+          <Trophy slot="icon" class="w-12 h-12 text-primary mb-2" />
+        </CardHeader>
+        <CardContent>
+          <p class="text-foreground/80 mb-4">Von der 3. Bezirksklasse bis zur 1. Bezirksklasse - für jeden das passende Level.</p>
+          <a href={MYTT_MANNSCHAFTEN} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 w-full group">
+            Zu den Mannschaften
+            <ExternalLink class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </a>
+        </CardContent>
+      </Card>
+
+      <Card class={card}>
+        <CardHeader title="Trainingszeiten">
+          <Calendar slot="icon" class="w-12 h-12 text-accent mb-2" />
+        </CardHeader>
+        <CardContent>
+          <div class="space-y-4 text-foreground/80">
+            {zeiten.map((z) => (
+              <div>
+                <p class="font-semibold">{z.tag}</p>
+                {z.slots.map((s) => <p>{s}</p>)}
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card class={card}>
+        <CardHeader title="Nachwuchstraining" description="Geleitet von Kaspar Pott, Paul Nacken und Louis Post">
+          <Users slot="icon" class="w-12 h-12 text-accent mb-2" />
+        </CardHeader>
+        <CardContent>
+          <p class="text-foreground/80 mb-6">Das Nachwuchstraining wird von Kaspar Pott, Paul Nacken und Louis Post geleitet. Das Training besteht, abhängig von Alter und Spielerfahrung, aus Systemtraining zur Verbesserung der spielerischen Fähigkeiten, sowie verschiedenen Spielformen, um den Spaß am Tischtennistraining zu erhalten. Bei Interesse kann gerne ein Probetraining absolviert werden. Falls Sie weitere Fragen zum Training haben, helfen unsere Trainer gerne weiter.</p>
+          <MailCard email={MAIL.tischtennis} class="max-w-md" />
+        </CardContent>
+      </Card>
+    </div>
+
+    <DownloadLink file="DJK_Laurensberg_Tischtennis_Anmeldeformular.pdf" class="mt-12" />
+  </main>
+</Layout>

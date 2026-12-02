@@ -1,0 +1,36 @@
+---
+import { Heart, Clock } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Card from '../components/Card.astro';
+import CardHeader from '../components/CardHeader.astro';
+import CardContent from '../components/CardContent.astro';
+import bild from '../assets/verein-damenturnen.png';
+const card = 'hover:shadow-[var(--shadow-sport)] transition-all duration-300';
+---
+<Layout title="Damenturnen" description="Damenturnen bei der DJK Laurensberg: Gymnastik, Fitness und Entspannung in geselliger Runde.">
+  <PageHero image={bild} title="Damenturnen" subtitle="Fitness, Spaß und Gemeinschaft – unser Sportangebot speziell für Frauen." gradient="from-secondary/90 to-accent/80" />
+
+  <main class="container mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      <Card class={card}>
+        <CardHeader title="Unser Angebot">
+          <Heart slot="icon" class="w-12 h-12 text-secondary mb-2" />
+        </CardHeader>
+        <CardContent>
+          <p class="text-foreground/80">Abwechslungsreiches Programm mit Gymnastik, Fitness und Entspannung in geselliger Runde.</p>
+        </CardContent>
+      </Card>
+      <Card class={card}>
+        <CardHeader title="Trainingszeiten">
+          <Clock slot="icon" class="w-12 h-12 text-accent mb-2" />
+        </CardHeader>
+        <CardContent>
+          <div class="space-y-3 text-foreground/80">
+            <p>Trainingszeiten werden noch bekannt gegeben.</p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  </main>
+</Layout>

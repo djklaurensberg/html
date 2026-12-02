@@ -1,0 +1,71 @@
+---
+import { Heart, Clock, Users } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Card from '../components/Card.astro';
+import CardHeader from '../components/CardHeader.astro';
+import CardContent from '../components/CardContent.astro';
+import MailCard from '../components/MailCard.astro';
+import DownloadLink from '../components/DownloadLink.astro';
+import bild from '../assets/verein-turnen.png';
+import { MAIL, url } from '../lib/site';
+
+// Überzählige Leerzeichen des Originals entfernt (der Browser hat sie ohnehin zusammengefasst)
+const zeiten = [
+  { gruppe: 'Kinderturnen', slots: ['Donnerstag: 16 - 17 Uhr Gruppe 1', '17 - 18 Uhr Gruppe 2', '18 - 19 Uhr Sportjugend', 'Präventiv-Sport ist um 19.15 - 20.30 Uhr'] },
+  { gruppe: 'Kinderturnen mit Eltern', slots: ['Freitag: 15 - 16 Uhr Gruppe 1', '16 - 17 Uhr Gruppe 2', '17 - 18 Uhr Gruppe 3'] },
+];
+const card = 'hover:shadow-[var(--shadow-sport)] transition-all duration-300';
+const siegel = 'h-28 w-auto rounded-md bg-white p-2 shadow-sm';
+---
+<Layout title="Eltern-Kindturnen" description="Kinderturnen und Eltern-Kind-Turnen bei der DJK Laurensberg: Gesundheitssport, Trainingszeiten, Probestunde und Anmeldung.">
+  <PageHero image={bild} title="Eltern-Kindturnen" subtitle="Gesundheit und Spaß an der Bewegung stehen bei unserer Turnabteilung im Vordergrund." gradient="from-secondary/90 to-accent/80" />
+
+  <main class="container mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      <Card class={card}>
+        <CardHeader title="Gesundheitssport" description="Für Körper und Geist">
+          <Heart slot="icon" class="w-12 h-12 text-secondary mb-2" />
+        </CardHeader>
+        <CardContent>
+          <p class="text-foreground/80 mb-4">Bei der DJK Laurensberg 1954 e.V. erleben Kinder und Jugendliche Bewegung mit Spiel, Spaß und abwechslungsreichen Parcours – sportartenübergreifend und altersgerecht.</p>
+          <p class="text-foreground/80 mb-4">Unser Training verbindet Koordination, Auge-Hand-Fähigkeiten, Gleichgewicht und Propriozeptionstraining mit vielseitigen Bewegungsformen aus dem Breitensport.</p>
+          <p class="text-foreground/80 mb-4">Unter Anleitung eines ÜL-B / ÜL Breitensport-Trainers erwartet die Kinder „von allem etwas“: abwechslungsreiche Übungen, saisonale Angebote und je nach Jahreszeit auch Aktivitäten draußen an der frischen Luft.</p>
+          <div class="flex flex-wrap items-center gap-4 mt-6">
+            <img src={url('/downloads/sport-pro-gesundheit.jpg')} alt="Sport Pro Gesundheit – zertifiziertes Angebot des DOSB" class={siegel} loading="lazy" />
+            <img src={url('/downloads/qualitaetssiegel-praevention.jpg')} alt="Deutscher Standard Prävention – geprüft und zertifiziert" class={siegel} loading="lazy" />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card class={card}>
+        <CardHeader title="Trainingszeiten" description="Vielfältiges Angebot">
+          <Clock slot="icon" class="w-12 h-12 text-accent mb-2" />
+        </CardHeader>
+        <CardContent>
+          <div class="space-y-3 text-foreground/80">
+            {zeiten.map((z) => (
+              <div>
+                <p class="font-semibold">{z.gruppe}</p>
+                {z.slots.map((s) => <p>{s}</p>)}
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+
+    <Card class="bg-gradient-to-br from-secondary/5 to-accent/5 border-secondary/20">
+      <CardHeader title="Probestunde vereinbaren" titleClass="text-3xl">
+        <Users slot="icon" class="w-12 h-12 text-secondary mb-2" />
+      </CardHeader>
+      <CardContent>
+        <p class="text-lg text-foreground/80 mb-4">Neugierig geworden? Komm zu einer kostenlosen Probestunde und erlebe unsere Turngruppen!</p>
+        <p class="text-foreground/80 mb-4">Unser qualifiziertes Trainerteam freut sich auf dich. Sportkleidung nicht vergessen!</p>
+        <p class="text-foreground/80 mb-4">Bitte erst per e-mail anfragen. Bei Kontakt und nach Probetraining werden Sie in einer Sport-WhatsApp Gruppe aufgenommen.</p>
+        <MailCard email={MAIL.turnen} class="max-w-md mt-4" />
+        <DownloadLink file="DJK_Laurensberg_KinderTurnen_Anmeldeformular.pdf" class="mt-6 max-w-md" />
+      </CardContent>
+    </Card>
+  </main>
+</Layout>
