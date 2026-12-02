@@ -79,14 +79,21 @@ const active = (p: string) => (here === p ? 'text-primary' : '');
   const panel = dd?.querySelector<HTMLElement>('[data-dropdown-panel]');
   if (dd && trigger && panel) {
     let timer: number | undefined;
+    let hoverOpened = false; // per Maus-Hover geöffnet: der folgende Klick soll nicht gleich wieder schließen
     const set = (open: boolean) => {
       window.clearTimeout(timer);
+      if (!open) hoverOpened = false;
       trigger.toggleAttribute('data-open', open);
       panel.toggleAttribute('data-open', open);
       trigger.setAttribute('aria-expanded', String(open));
     };
-    trigger.addEventListener('click', () => set(!panel.hasAttribute('data-open')));
-    dd.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
+    trigger.addEventListener('click', () => {
+      if (hoverOpened) { hoverOpened = false; return; }
+      set(!panel.hasAttribute('data-open'));
+    });
+    dd.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && !panel.hasAttribute('data-open')) { set(true); hoverOpened = true; }
+    });
     dd.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') timer = window.setTimeout(() => set(false), 150); });
     document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); trigger.focus(); } });

@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Typprüfung
+        run: npx astro check
       - name: Build
         run: npm run build
       - name: Setup Pages
