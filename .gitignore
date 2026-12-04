@@ -5,3 +5,5 @@ dist/
 .env.*
 plan.md
 .DS_Store
+CLAUDE.md
+.claude/
